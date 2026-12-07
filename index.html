@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>사주툰 달빛상담소</title>
+  <meta name="description" content="솔 도령과 윤슬 아씨가 웹툰으로 풀어주는 나의 사주팔자 × MBTI (프로토타입)">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Gowun+Batang:wght@400;700&family=Jua&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <!-- ===== 인트로 + 입력 ===== -->
+  <main id="intro">
+    <section class="hero">
+      <div class="stars"></div>
+      <div class="moon"></div>
+      <p class="hero-kicker">도령과 아씨가 들려주는 나의 이야기</p>
+      <h1>사주툰<br><span>달빛상담소</span></h1>
+      <p class="hero-sub">생년월일시를 넣으면 사주팔자 · 오행 · MBTI 비교 · <span data-target-year></span> 신년운까지<br>한 편의 세로 웹툰으로 풀어드려요.</p>
+      <div class="hero-chars">
+        <img src="img/duo.webp" alt="손을 흔드는 솔 도령과 윤슬 아씨" width="900" height="672">
+      </div>
+      <button type="button" class="cta" data-act="start">내 사주툰 보러가기 ↓</button>
+      <p><button type="button" class="demo-link" data-act="demo">예시 사주툰 먼저 구경하기 →</button></p>
+      <ul class="chips">
+        <li>사주 원국</li><li>타고난 성격</li><li>오행·용신</li><li>사주 × MBTI</li><li>연애·재물·직업·건강</li><li><span data-target-year></span> 월별 운세</li><li>대운</li><li>궁합</li>
+      </ul>
+    </section>
+
+    <section id="form-card" class="form-card">
+      <h2>📜 상담 신청서</h2>
+      <p class="form-hint">태어난 시간을 모르면 '모름'을 선택하세요. 시주를 빼고 보수적으로 풀이해요.</p>
+      <form id="saju-form" novalidate>
+        <fieldset>
+          <legend>나의 정보</legend>
+          <label class="row"><span>이름</span><input id="me-name" type="text" maxlength="10" placeholder="예: 홍길동 (선택)"></label>
+          <div class="row"><span>성별</span>
+            <div class="seg"><label><input type="radio" name="me-gender" value="female"><i>여자</i></label><label><input type="radio" name="me-gender" value="male"><i>남자</i></label></div>
+          </div>
+          <div class="row"><span>달력</span>
+            <div class="seg"><label><input type="radio" name="me-cal" value="solar" checked><i>양력</i></label><label><input type="radio" name="me-cal" value="lunar"><i>음력</i></label><label><input type="radio" name="me-cal" value="leap"><i>음력 윤달</i></label></div>
+          </div>
+          <div class="row"><span>생년월일</span>
+            <div class="ymd"><select id="me-year" aria-label="태어난 해"></select><select id="me-month" aria-label="태어난 달"></select><select id="me-day" aria-label="태어난 날"></select></div>
+          </div>
+          <label class="row"><span>태어난 시</span><select id="me-hour"></select></label>
+          <label class="row"><span>MBTI</span><select id="me-mbti"></select></label>
+        </fieldset>
+
+        <label class="toggle"><input type="checkbox" id="with-partner"> <span>💞 궁합도 함께 볼래요</span></label>
+
+        <fieldset id="partner-box" hidden>
+          <legend>상대방 정보</legend>
+          <label class="row"><span>이름</span><input id="pt-name" type="text" maxlength="10" placeholder="예: 성춘향 (선택)"></label>
+          <div class="row"><span>성별</span>
+            <div class="seg"><label><input type="radio" name="pt-gender" value="female"><i>여자</i></label><label><input type="radio" name="pt-gender" value="male"><i>남자</i></label></div>
+          </div>
+          <div class="row"><span>달력</span>
+            <div class="seg"><label><input type="radio" name="pt-cal" value="solar" checked><i>양력</i></label><label><input type="radio" name="pt-cal" value="lunar"><i>음력</i></label><label><input type="radio" name="pt-cal" value="leap"><i>음력 윤달</i></label></div>
+          </div>
+          <div class="row"><span>생년월일</span>
+            <div class="ymd"><select id="pt-year" aria-label="상대 태어난 해"></select><select id="pt-month" aria-label="상대 태어난 달"></select><select id="pt-day" aria-label="상대 태어난 날"></select></div>
+          </div>
+          <label class="row"><span>태어난 시</span><select id="pt-hour"></select></label>
+          <label class="row"><span>MBTI</span><select id="pt-mbti"></select></label>
+        </fieldset>
+
+        <p id="form-error" class="form-error" role="alert"></p>
+        <button type="submit" class="submit">🏮 사주툰 펼치기</button>
+        <p class="fine">사주 계산은 브라우저 안에서 해요. 상담소 장부에는 일주·MBTI만 익명으로 기록되고, 이름·생년월일은 공유 링크를 직접 만들 때만 저장돼요.</p>
+      </form>
+    </section>
+
+    <section class="intro-reviews">
+      <h2>💬 최근 상담 후기</h2>
+      <ul id="intro-reviews" class="review-list" data-limit="6"><li class="empty">후기를 불러오는 중…</li></ul>
+    </section>
+    <footer class="site-foot">일러스트: Google Flow(Nano Banana 2.1)로 생성한 AI 이미지 · 프로토타입</footer>
+  </main>
+
+  <!-- ===== 로딩 ===== -->
+  <div id="loading" hidden>
+    <div class="taeguk"></div>
+    <p><b id="loading-name"></b>님의 여덟 글자를 펼치는 중…</p>
+  </div>
+
+  <!-- ===== 웹툰 리더 ===== -->
+  <div id="reader" hidden>
+    <header class="topbar">
+      <button type="button" data-act="restart" aria-label="다시 입력">←</button>
+      <strong id="reader-title"></strong>
+      <button type="button" data-act="print" aria-label="인쇄">🖨</button>
+      <span id="progress"></span>
+    </header>
+    <nav id="ep-nav" aria-label="에피소드 목록"></nav>
+    <article id="strip"></article>
+  </div>
+
+  <script src="js/vendor/lunar.js"></script>
+  <script src="js/saju-engine.js"></script>
+  <script src="js/content.js"></script>
+  <script src="js/characters.js"></script>
+  <script src="js/db.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
